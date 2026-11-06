@@ -1,0 +1,16 @@
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# Java / Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+tools/
+
+# IDE & OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
