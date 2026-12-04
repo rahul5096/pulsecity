@@ -4,7 +4,11 @@
 
 PulseCity brings flood levels, air quality, temperature, grid load, weather, interactive GIS mapping, live charts, and incident alerts into one responsive monitoring interface.
 
-[Live Demo](https://pulsecity-rahul5096.vercel.app) · [Report an Issue](https://github.com/rahul5096/pulsecity/issues)
+## Live Demo
+
+**[Open PulseCity](https://pulsecity-rahul5096.vercel.app/)**
+
+[Report an Issue](https://github.com/rahul5096/pulsecity/issues)
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
