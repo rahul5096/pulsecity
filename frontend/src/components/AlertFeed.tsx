@@ -1,18 +1,16 @@
 import React from 'react';
 import { useWebSocket } from '../context/WebSocketContext';
-import { useAuth } from '../context/AuthContext';
 import { AlertTriangle, CheckCircle, Bell, ShieldAlert } from 'lucide-react';
 
 export const AlertFeed: React.FC = () => {
-  const { alerts, acknowledgeAlert } = useWebSocket();
-  const { isOperator } = useAuth();
+  const { alerts } = useWebSocket();
 
   return (
     <div className="bg-darkcard border border-darkborder rounded-xl p-5 shadow-xl flex flex-col h-full">
       <div className="flex items-center justify-between pb-3 border-b border-darkborder mb-3">
         <div className="flex items-center gap-2">
           <Bell className="w-5 h-5 text-amber-400" />
-          <h3 className="font-semibold text-slate-100">Live Incident & Alert Dispatch</h3>
+          <h3 className="font-semibold text-slate-100">Simulated Incident & Alert Feed</h3>
         </div>
         <span className="text-xs font-mono px-2 py-0.5 rounded bg-darkbg border border-darkborder text-slate-400">
           {alerts.length} Incidents
@@ -62,14 +60,6 @@ export const AlertFeed: React.FC = () => {
                     </div>
                   </div>
 
-                  {isOperator && !alert.acknowledged && (
-                    <button
-                      onClick={() => acknowledgeAlert(alert.id)}
-                      className="shrink-0 text-[11px] font-medium px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
-                    >
-                      Acknowledge
-                    </button>
-                  )}
                   {alert.acknowledged && (
                     <span className="shrink-0 text-[10px] text-emerald-400 flex items-center gap-1 font-mono">
                       <CheckCircle className="w-3 h-3" /> Ack

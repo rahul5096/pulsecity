@@ -1,6 +1,6 @@
 # PulseCity: Real-Time IoT & Environmental Monitoring System
 
-A high-throughput, enterprise-grade IoT stream processing and disaster monitoring platform designed with **Java 17 (Spring Boot 3)**, **Spring WebSocket (STOMP)**, **Spring Security (JWT & RBAC)**, and **React (TypeScript) with Leaflet**.
+A high-throughput, enterprise-grade IoT stream processing and disaster monitoring platform designed with **Java 25 (Spring Boot 3)**, **Spring WebSocket (STOMP)**, **Spring Security (JWT & RBAC)**, and **React (TypeScript) with Leaflet**.
 
 ---
 
@@ -37,25 +37,14 @@ flowchart TD
 
 ```
 pulsecity/
-├── backend/                             # Java 17 + Spring Boot 3
-│   ├── src/main/java/com/pulsecity/
-│   │   ├── config/                      # WebSocket STOMP & Security Filter Configuration
-│   │   ├── controller/                  # REST Controllers for Sensors, Alerts, Simulation, Auth
-│   │   ├── model/                       # SensorNode, TelemetryPayload, AlertEvent, Enums
-│   │   ├── security/                    # JWT Token Provider & Filter
-│   │   └── service/                     # Rule Engine, Registry Service, Telemetry Simulator
-│   ├── src/test/java/com/pulsecity/     # Spring Boot MockMvc Integration Tests
-│   └── pom.xml                          # Maven build descriptors
-│
 └── frontend/                            # React 18 + TypeScript + Vite + Tailwind
     ├── src/
     │   ├── components/
-    │   │   ├── MapView.tsx              # Interactive Dark Map with Pulsating Hazard Radii
-    │   │   ├── TelemetryCharts.tsx      # Real-time Recharts time-series stream
-    │   │   ├── AlertFeed.tsx            # Live incident dispatcher & operator acknowledgment
-    │   │   ├── AdminControlModal.tsx    # Dynamic threshold updater & drill injector
-    │   │   └── LoginModal.tsx           # RBAC JWT authentication portal
-    │   ├── context/                     # WebSocketContext & AuthContext
+    │   │   ├── MapView.tsx              # Interactive map with hazard radii
+    │   │   ├── TelemetryCharts.tsx      # Sliding-window sensor charts
+    │   │   ├── AlertFeed.tsx            # Simulated incident feed
+    │   │   └── WeatherPanel.tsx         # Public Open-Meteo weather data
+    │   ├── context/                     # Browser sensor simulation
     │   └── App.tsx                      # Dashboard root
     └── package.json
 ```
@@ -64,40 +53,33 @@ pulsecity/
 
 ## 🚀 Running the Project
 
-### 1. Start Spring Boot Backend
-Open a terminal in `pulsecity/backend`:
-```powershell
-$env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
-..\tools\apache-maven-3.9.6\bin\mvn.cmd spring-boot:run
-```
-* Backend runs at: `http://localhost:8080`
-* WebSocket STOMP endpoint: `ws://localhost:8080/ws-pulsecity`
-
-### 2. Start React Frontend
-Open another terminal in `pulsecity/frontend`:
+Open a terminal in `pulsecity/frontend`:
 ```powershell
 npm run dev
 ```
 * Frontend runs at: `http://localhost:3000`
+* Sensor readings and alerts run entirely in the browser; no backend or paid server is required.
 
----
+## Production Deployment
 
-## 🔐 Credentials for Demo (Role-Based Access Control)
+PulseCity frontend is deployed on Vercel:
 
-| Role | Username | Password | Capabilities |
-| :--- | :--- | :--- | :--- |
-| **Admin** | `admin` | `admin123` | Adjust threshold triggers, inject emergency disaster drills, delete/edit nodes |
-| **Operator** | `operator` | `operator123` | View live streams, inspect charts, acknowledge critical incidents |
+* Production: https://frontend-two-navy-31.vercel.app
+* Framework: React + TypeScript + Vite
+* Deployment config: `frontend/vercel.json`
+* The frontend runs without a backend and simulates sensor readings and alerts in the browser.
+* Sensor readings and alerts are in memory and reset on refresh.
+* The weather panel uses the public Open-Meteo API.
 
 ---
 
 ## 📄 Bullet Points for your Resume / CV
 
 ```markdown
-PulseCity – Real-Time IoT & Environmental Monitoring System | Java 17, Spring Boot 3, Spring WebSocket (STOMP), Spring Security, JWT, React, TypeScript, Leaflet
-• Architected a high-concurrency IoT monitoring backend in Spring Boot 3 streaming real-time sensor metrics across smart-city disaster nodes.
-• Implemented an asynchronous rule evaluation engine with STOMP WebSockets, dispatching geo-fenced flood and environmental alerts in <80ms.
-• Built a secure Role-Based Access Control (RBAC) architecture using stateless JWT tokens, distinguishing Admin and Operator capabilities.
-• Engineered a real-time React dashboard with Leaflet GIS mapping, pulsating hazard radii, and sliding-window time-series telemetry charts.
-• Wrote comprehensive Spring Boot MockMvc integration tests and built a production-optimized Vite frontend bundle.
+PulseCity – Real-Time IoT & Environmental Monitoring System | React, TypeScript, Leaflet
+• Built a real-time browser-simulated environmental monitoring dashboard.
+• Engineered Leaflet GIS mapping with hazard radii and sensor status visualization.
+• Implemented sliding-window telemetry charts and a live alert feed.
+• Integrated public weather data from Open-Meteo.
+• Built a production-optimized Vite frontend bundle for static deployment.
 ```

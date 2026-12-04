@@ -27,10 +27,10 @@ export const MapView: React.FC<{ onSelectSensor: (sensor: SensorNode) => void }>
   };
 
   return (
-    <div className="relative w-full h-[520px] rounded-xl overflow-hidden border border-darkborder shadow-2xl bg-darkcard">
-      <div className="absolute top-3 left-3 z-[1000] bg-darkbg/90 backdrop-blur-md px-4 py-2 rounded-lg border border-darkborder flex items-center gap-3">
-        <span className="text-xs font-semibold text-slate-300">LIVE SENSOR NODES</span>
-        <div className="flex items-center gap-2 text-xs">
+    <div className="relative h-[380px] w-full overflow-hidden rounded-xl border border-darkborder bg-darkcard shadow-2xl sm:h-[460px] lg:h-[520px]">
+      <div className="absolute left-3 top-3 z-[1000] flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-lg border border-darkborder bg-darkbg/90 px-3 py-2 backdrop-blur-md">
+        <span className="text-xs font-semibold text-slate-300">SIMULATED SENSOR NODES</span>
+        <div className="hidden items-center gap-2 text-[11px] sm:flex">
           <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Normal</span>
           <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Warning</span>
           <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span> Critical</span>
@@ -38,14 +38,15 @@ export const MapView: React.FC<{ onSelectSensor: (sensor: SensorNode) => void }>
       </div>
 
       <MapContainer
-        center={[19.0760, 72.8777]} // Mumbai Metro Region Coordinates
+        center={[24.9525, 84.0146]} // Sasaram, Bihar
         zoom={11}
         scrollWheelZoom={true}
         className="w-full h-full"
       >
         <TileLayer
-          attribution='&copy; <a href="https://carto.com/">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          noWrap={true}
         />
 
         {sensors.map((sensor) => {

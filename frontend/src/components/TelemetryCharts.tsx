@@ -5,7 +5,7 @@ import { SensorNode } from '../types';
 import { Activity } from 'lucide-react';
 
 export const TelemetryCharts: React.FC<{ selectedSensor: SensorNode | null }> = ({ selectedSensor }) => {
-  const { recentTelemetry, sensors } = useWebSocket();
+  const { recentTelemetry, sensors, isSimulationRunning } = useWebSocket();
 
   const activeSensor = selectedSensor || sensors[0];
   const history = (activeSensor && recentTelemetry[activeSensor.id]) || [];
@@ -20,18 +20,18 @@ export const TelemetryCharts: React.FC<{ selectedSensor: SensorNode | null }> = 
 
   return (
     <div className="bg-darkcard border border-darkborder rounded-xl p-5 shadow-xl">
-      <div className="flex items-center justify-between mb-4">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-lg bg-cyan-950/60 border border-cyan-800/40 text-cyan-400">
             <Activity className="w-5 h-5" />
           </div>
           <div>
             <h3 className="font-semibold text-slate-100">{activeSensor.name}</h3>
-            <p className="text-xs text-slate-400">Live Time-Series Telemetry ({activeSensor.unit})</p>
+            <p className="text-xs text-slate-400">{isSimulationRunning ? 'Simulated' : 'Sensor'} Time-Series Telemetry ({activeSensor.unit})</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 text-xs font-mono">
+        <div className="grid grid-cols-3 gap-2 font-mono text-[10px] sm:flex sm:items-center sm:gap-4 sm:text-xs">
           <div className="bg-darkbg px-3 py-1.5 rounded-lg border border-darkborder">
             <span className="text-slate-400 mr-2">Current:</span>
             <span className="text-cyan-400 font-bold">{activeSensor.currentValue} {activeSensor.unit}</span>
@@ -47,7 +47,7 @@ export const TelemetryCharts: React.FC<{ selectedSensor: SensorNode | null }> = 
         </div>
       </div>
 
-      <div className="h-56 w-full">
+      <div className="h-52 w-full sm:h-56">
         {history.length > 0 ? (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={history} margin={{ top: 10, right: 20, left: -20, bottom: 0 }}>
@@ -71,7 +71,7 @@ export const TelemetryCharts: React.FC<{ selectedSensor: SensorNode | null }> = 
           </ResponsiveContainer>
         ) : (
           <div className="h-full flex items-center justify-center text-xs text-slate-500">
-            Collecting live WebSocket telemetry frames...
+            Browser simulation will add telemetry readings shortly.
           </div>
         )}
       </div>
