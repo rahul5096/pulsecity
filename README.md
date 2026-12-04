@@ -1,85 +1,124 @@
-# PulseCity: Real-Time IoT & Environmental Monitoring System
+# PulseCity
 
-A high-throughput, enterprise-grade IoT stream processing and disaster monitoring platform designed with **Java 25 (Spring Boot 3)**, **Spring WebSocket (STOMP)**, **Spring Security (JWT & RBAC)**, and **React (TypeScript) with Leaflet**.
+**Real-time environmental and smart-city monitoring dashboard for Sasaram, Bihar.**
 
----
+PulseCity brings flood levels, air quality, temperature, grid load, weather, interactive GIS mapping, live charts, and incident alerts into one responsive monitoring interface.
 
-## 🌟 Architecture & Tech Highlights
+[Live Demo](https://pulsecity-kappa.vercel.app) · [Report an Issue](https://github.com/rahul5096/pulsecity/issues)
+
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+## Overview
+
+PulseCity is a browser-based IoT monitoring experience that visualizes simulated sensor activity without requiring a paid backend or database. It is designed for environmental operations, smart-city dashboards, and real-time status monitoring.
 
 ```mermaid
-flowchart TD
-    subgraph IoT Sensor Mesh
-        S1[Flood Water Level Gauge - cm] --> SIM[Telemetry Ingestion & Simulation Service]
-        S2[Air Quality Index - AQI] --> SIM
-        S3[Urban Heat / Temperature - °C] --> SIM
-        S4[Grid Substation Energy - kW] --> SIM
-    end
-
-    subgraph Spring Boot 3 Backend
-        SIM --> RULE[Rule Engine & Threshold Evaluator]
-        RULE -->|Breach Detected| ALERT[Alert Dispatcher Hub]
-        RULE --> BROKER[STOMP Message Broker /topic]
-        ALERT --> BROKER
-        SEC[Spring Security + JWT] --> RBAC[Role-Based Access: Admin vs Operator]
-    end
-
-    subgraph Real-Time React Client
-        BROKER -->|WebSocket / STOMP| MAP[Interactive Leaflet Geo-Fence Map]
-        BROKER -->|WebSocket / STOMP| CHARTS[Sliding-Window Time-Series Analytics]
-        BROKER -->|WebSocket / STOMP| FEED[Live Incident Feed & Acknowledgment]
-        RBAC --> ADMIN_CTRL[Admin Dynamic Threshold & Drill Trigger]
-    end
+flowchart LR
+    Sensor[Sensor Simulation] --> Context[Browser Telemetry Context]
+    Context --> Map[Leaflet GIS Map]
+    Context --> Charts[Realtime Charts]
+    Context --> Alerts[Incident Feed]
+    Weather[Open-Meteo API] --> Panel[Weather Panel]
 ```
 
----
+## Features
 
-## 📁 Project Structure
+- Interactive Leaflet map with six smart-city sensor nodes
+- Pulsating normal, warning, and critical hazard markers
+- Sliding-window telemetry charts for each sensor
+- Live browser simulation with automatic status updates
+- Critical and advisory incident feed
+- Public weather information powered by Open-Meteo
+- Responsive layout for desktop and mobile screens
+- Static deployment with no backend server required
 
-```
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 18, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Maps | Leaflet, React Leaflet |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Weather API | Open-Meteo |
+| Deployment | Vercel |
+
+## Project Structure
+
+```text
 pulsecity/
-└── frontend/                            # React 18 + TypeScript + Vite + Tailwind
+└── frontend/
     ├── src/
     │   ├── components/
-    │   │   ├── MapView.tsx              # Interactive map with hazard radii
-    │   │   ├── TelemetryCharts.tsx      # Sliding-window sensor charts
-    │   │   ├── AlertFeed.tsx            # Simulated incident feed
-    │   │   └── WeatherPanel.tsx         # Public Open-Meteo weather data
-    │   ├── context/                     # Browser sensor simulation
-    │   └── App.tsx                      # Dashboard root
+    │   │   ├── MapView.tsx
+    │   │   ├── TelemetryCharts.tsx
+    │   │   ├── AlertFeed.tsx
+    │   │   └── WeatherPanel.tsx
+    │   ├── context/
+    │   │   └── WebSocketContext.tsx
+    │   ├── App.tsx
+    │   └── main.tsx
+    ├── vercel.json
     └── package.json
 ```
 
----
+## Getting Started
 
-## 🚀 Running the Project
+### Prerequisites
 
-Open a terminal in `pulsecity/frontend`:
+- Node.js 18 or newer
+- npm
+
+### Run Locally
+
 ```powershell
+git clone https://github.com/rahul5096/pulsecity.git
+cd pulsecity/frontend
+npm install
 npm run dev
 ```
-* Frontend runs at: `http://localhost:3000`
-* Sensor readings and alerts run entirely in the browser; no backend or paid server is required.
 
-## Production Deployment
+Open `http://localhost:3000`.
 
-PulseCity frontend is deployed on Vercel:
+### Production Build
 
-* Production: https://frontend-two-navy-31.vercel.app
-* Framework: React + TypeScript + Vite
-* Deployment config: `frontend/vercel.json`
-* The frontend runs without a backend and simulates sensor readings and alerts in the browser.
-* Sensor readings and alerts are in memory and reset on refresh.
-* The weather panel uses the public Open-Meteo API.
-
----
-
-## 📄 Bullet Points for your Resume / CV
-
-```markdown
-PulseCity – Real-Time IoT & Environmental Monitoring System | React, TypeScript, Leaflet
-• Built a real-time browser-simulated environmental monitoring dashboard.
-• Engineered Leaflet GIS mapping with hazard radii and sensor status visualization.
-• Implemented sliding-window telemetry charts and a live alert feed.
-• Integrated public weather data from Open-Meteo.
-• Built a production-optimized Vite frontend bundle for static deployment.
+```powershell
+npm run build
+npm run preview
 ```
+
+## Deployment
+
+The application is automatically deployed by Vercel whenever changes are pushed to the `master` branch.
+
+- Root directory: `frontend`
+- Framework: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+
+## How It Works
+
+1. The browser context creates six simulated sensor nodes.
+2. Sensor values update automatically every two seconds.
+3. Threshold checks convert readings into normal, warning, or critical states.
+4. Leaflet, charts, alerts, and metric cards consume the shared sensor state.
+5. Data resets on refresh because the project uses browser memory only.
+
+## Resume Highlight
+
+```text
+PulseCity — Real-Time Environmental Monitoring Dashboard | React, TypeScript, Leaflet
+- Built a responsive smart-city monitoring dashboard with interactive GIS mapping.
+- Implemented real-time browser simulation, sliding-window telemetry charts, and incident alerts.
+- Integrated public Open-Meteo weather data and deployed a static Vite app on Vercel.
+```
+
+## Built By
+
+**Rahul** — built and deployed PulseCity.
